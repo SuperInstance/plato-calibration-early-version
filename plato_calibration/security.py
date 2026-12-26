@@ -1,6 +1,7 @@
 """Calibration security: drift→investigate, anomaly→alarm, missing→glitch."""
 import time
 
+
 class CalibrationSecurity:
     def __init__(self, drift_threshold=0.5):
         self.agents = {}; self.alerts = []; self.alarms = []; self.glitch_count = 0
@@ -33,5 +34,5 @@ class CalibrationSecurity:
         recent = [a for a in self.alarms if "time" in a and time.time() - a["time"] < 30]
         if len(recent) >= 2:
             self.glitch_count += 1
-            return {"glitch": True, "agents": list(set(a["agent"] for a in recent))}
+            return {"glitch": True, "agents": list({a["agent"] for a in recent})}
         return {"glitch": False}

@@ -1,8 +1,7 @@
 """Core calibration: MeasurementTriangle, calibrate, recalibrate, snap."""
-import math, time
 
 class CalibrationPoint:
-    __slots__ = ('t', 'w', 'label', 'residual')
+    __slots__ = ('label', 'residual', 't', 'w')
     def __init__(self, t=0.0, w=0.0, label='', residual=0.0):
         self.t = t; self.w = w; self.label = label; self.residual = residual
 
